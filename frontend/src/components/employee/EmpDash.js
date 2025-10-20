@@ -1,0 +1,172 @@
+import React from 'react'
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { useEffect,useState } from 'react';
+const EmpDash = () => {
+   const[stats,setStats]=useState({
+      progress:0,
+      completed:0,
+      open:0
+    })
+    const email=localStorage.getItem('userEmail')
+    useEffect(() => {
+  if (!email) return;
+
+  axios.get(`http://localhost:4000/api/emp_dash/counts/${email}`)
+    .then(response => setStats({
+      open: response.data.open,
+      completed: response.data.completed,
+      progress: response.data.progress
+    }))
+    .catch(error => console.error("Error fetching task stats:", error));
+
+}, [email]);
+
+    
+ 
+  return (
+    <div>
+        <div className="page-header">
+              <h3 className="page-title">
+                <span className="page-title-icon bg-gradient-primary text-white me-2">
+                  <i className="mdi mdi-home"></i>
+                </span> Employee Dashboard
+              </h3>
+              <nav aria-label="breadcrumb">
+                <ul className="breadcrumb">
+                  <li className="breadcrumb-item active" aria-current="page">
+                    <span></span>Overview <i className="mdi mdi-alert-circle-outline icon-sm text-primary align-middle"></i>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <div className="row">
+              <div className="col-md-4 stretch-card grid-margin">
+                <div className="card bg-gradient-danger card-img-holder text-white">
+                  <div className="card-body">
+                    <img src="/admin/assets/images/dashboard/circle.svg" className="card-img-absolute" alt="circle-image" />
+                    <h4 className="font-weight-normal mb-3">New task <i className="mdi mdi-chart-line mdi-24px float-end"></i>
+                    </h4>
+                    <h2 className="mb-5">{stats.open}</h2>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-4 stretch-card grid-margin">
+                <div className="card bg-gradient-info card-img-holder text-white">
+                  <div className="card-body">
+                    <img src="/admin/assets/images/dashboard/circle.svg" className="card-img-absolute" alt="circle-image" />
+                    <h4 className="font-weight-normal mb-3">Pending task <i className="mdi mdi-bookmark-outline mdi-24px float-end"></i>
+                    </h4>
+                    <h2 className="mb-5">{stats.progress}</h2>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-4 stretch-card grid-margin">
+                <div className="card bg-gradient-success card-img-holder text-white">
+                  <div className="card-body">
+                    <img src="/admin/assets/images/dashboard/circle.svg" className="card-img-absolute" alt="circle-image" />
+                    <h4 className="font-weight-normal mb-3">Completed task <i className="mdi mdi-diamond mdi-24px float-end"></i>
+                    </h4>
+                    <h2 className="mb-5">{stats.completed}</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* <div className="row">
+              <div className="col-md-7 grid-margin stretch-card">
+                <div className="card">
+                  <div className="card-body">
+                    <div className="clearfix">
+                      <h4 className="card-title float-start">Visit And Sales Statistics</h4>
+                      <div id="visit-sale-chart-legend" className="rounded-legend legend-horizontal legend-top-right float-end"></div>
+                    </div>
+                    <canvas id="visit-sale-chart" className="mt-4"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-5 grid-margin stretch-card">
+                <div className="card">
+                  <div className="card-body">
+                    <h4 className="card-title">Traffic Sources</h4>
+                    <div className="doughnutjs-wrapper d-flex justify-content-center">
+                      <canvas id="traffic-chart"></canvas>
+                    </div>
+                    <div id="traffic-chart-legend" className="rounded-legend legend-vertical legend-bottom-left pt-4"></div>
+                  </div>
+                </div>
+              </div>
+            </div> */}
+            {/* <div className="row">
+              <div className="col-12 grid-margin">
+                <div className="card">
+                  <div className="card-body">
+                    <h4 className="card-title">Recent Tickets</h4>
+                    <div className="table-responsive">
+                      <table className="table">
+                        <thead>
+                          <tr>
+                            <th> Assignee </th>
+                            <th> Subject </th>
+                            <th> Status </th>
+                            <th> Last Update </th>
+                            <th> Tracking ID </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <img src="/admin/assets/images/faces/face1.jpg" className="me-2" alt="image"/> David Grey
+                            </td>
+                            <td> Fund is not recieved </td>
+                            <td>
+                              <label className="badge badge-gradient-success">DONE</label>
+                            </td>
+                            <td> Dec 5, 2017 </td>
+                            <td> WD-12345 </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <img src="/admin/assets/images/faces/face2.jpg" className="me-2" alt="image"/> Stella Johnson
+                            </td>
+                            <td> High loading time </td>
+                            <td>
+                              <label className="badge badge-gradient-warning">PROGRESS</label>
+                            </td>
+                            <td> Dec 12, 2017 </td>
+                            <td> WD-12346 </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <img src="/admin/assets/images/faces/face3.jpg" className="me-2" alt="image"/> Marina Michel
+                            </td>
+                            <td> Website down for one week </td>
+                            <td>
+                              <label className="badge badge-gradient-info">ON HOLD</label>
+                            </td>
+                            <td> Dec 16, 2017 </td>
+                            <td> WD-12347 </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <img src="/admin/assets/images/faces/face4.jpg" className="me-2" alt="image"/> John Doe
+                            </td>
+                            <td> Loosing control on server </td>
+                            <td>
+                              <label className="badge badge-gradient-danger">REJECTED</label>
+                            </td>
+                            <td> Dec 3, 2017 </td>
+                            <td> WD-12348 </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+         
+        </div> */}
+    </div>
+  )
+}
+
+export default EmpDash
